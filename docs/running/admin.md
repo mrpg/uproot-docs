@@ -134,6 +134,8 @@ Select one or more players and use these actions:
 
 Click **View data** on the session page to browse all stored data in a table view. Each player’s fields are shown with their current values, timestamps, and the code location that set each value. You can filter the table by app, by [block](../building/operators.md#blocks), and by round.
 
+Each column also has a filter box below its name. It works like the [player monitor](#player-monitor) filters, with one difference: any column holding a Python number (`int`, `float`, `Decimal`, or a NumPy counterpart) is numeric, so `>3` or `=1.0` work there. In a numeric column, `inf` counts as a number (`>3` matches it), while `nan`, unset fields, and values that are not numbers count as missing for `=`, `!=`, and comparisons. Unset fields also count as missing for text searches.
+
 ### Downloading data
 
 Click **Download data** on the session page to download the session’s complete data as a single ZIP archive. See [Exporting data](export.md) for what is inside and how to analyze it.
