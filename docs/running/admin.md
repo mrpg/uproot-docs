@@ -89,6 +89,17 @@ The session page shows all players with their current status:
 - **last seen:** when the player’s browser last reported in;
 - **progress:** how far through the experiment each player is.
 
+Filter a column by typing in the box below its name. Plain text finds cells that contain it, including in numeric columns. Start with an operator for other matches:
+
+| Example | Meaning |
+|---------|---------|
+| `=abc`, `=3` | Exact text match, or numeric equality in numeric columns |
+| `!=abc`, `!=3` | Not equal |
+| `!abc` | Does not contain `abc` |
+| `>3`, `>=3`, `<3`, `<=3` | Numeric comparison in `id`, `round`, or `member_id`; in `progress`, compares the current page number (the `25` in `25/26`) |
+
+Text matches ignore case. Numeric equality also respects the column type: `=1.0` matches `1`, and progress `=25` matches `25/26`; text label `001` stays distinct from `1`. Operators must start at the first character. There is no AND/OR syntax. Unfinished filters and invalid numeric comparisons leave that column unfiltered; ordering comparisons on text columns do nothing. Missing values match negations but not other comparisons. Select-all selects the rows that pass the filters.
+
 ### Player actions
 
 Select one or more players and use these actions:
