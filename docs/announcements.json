@@ -1,5 +1,5 @@
 {
-    "recommendedVersion": "0.13.0",
+    "recommendedVersion": "0.14.0",
     "generalAnnouncement": null,
     "announcements": {
         "0.10.0": "Please upgrade to version 0.10.1 (or higher). uproot is not directly affected by the security vulnerability in brotli (CVE-2026-111497), but it may be at risk in uncommon use cases or in the event of a targeted attack. Please visit https://uproot.science/upgrade/",
