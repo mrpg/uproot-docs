@@ -90,7 +90,7 @@ birthdate=DateField(label="Date of birth")
 
 ## `DecimalField`
 
-Decimal number input with optional addons and min/max bounds.
+Decimal number input with optional addons. `min` and `max` are required, because a number field without bounds accepts infinity.
 
 ```python
 amount=DecimalField(
@@ -104,8 +104,8 @@ amount=DecimalField(
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `min` | number | — | Minimum value |
-| `max` | number | — | Maximum value |
+| `min` | number | required | Minimum value |
+| `max` | number | required | Maximum value |
 | `step` | number | — | Step increment |
 | `addon_start` | `str` | — | Text before the input (e.g., `"$"`) |
 | `addon_end` | `str` | — | Text after the input (e.g., `"EUR"`) |
@@ -124,14 +124,14 @@ amount=DecimalField(
 Like `DecimalField`, but stores a Python `float`. Prefer `DecimalField` for money.
 
 ```python
-reaction_time=FloatField(label="Reaction time (seconds)", min=0.0, step=0.001)
+reaction_time=FloatField(label="Reaction time (seconds)", min=0.0, max=60.0, step=0.001)
 ```
 
-It accepts the same `min`, `max`, `step`, addon, label, optional, rendering, and wrapper parameters as `DecimalField`.
+It requires `min` and `max` and accepts the same `step`, addon, label, optional, rendering, and wrapper parameters as `DecimalField`.
 
 ## `DecimalRangeField`
 
-A slider input.
+A slider input. `min` and `max` are required.
 
 ```python
 confidence=DecimalRangeField(
@@ -146,8 +146,8 @@ confidence=DecimalRangeField(
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `min` | number | — | Minimum value |
-| `max` | number | — | Maximum value |
+| `min` | number | required | Minimum value |
+| `max` | number | required | Maximum value |
 | `step` | number | `1.0` | Step increment |
 | `label_min` | `str` | `None` | Label below left end (defaults to `str(min)`) |
 | `label_max` | `str` | `None` | Label below right end (defaults to `str(max)`) |
@@ -167,7 +167,7 @@ confidence=DecimalRangeField(
 
 ## `FloatRangeField`
 
-Like `DecimalRangeField`, but stores a Python `float`. It accepts the same slider parameters (`min`, `max`, `step`, `label_min`, `label_max`, `breakpoint`, `hide_popover`, `anchoring`, and the rest).
+Like `DecimalRangeField`, but stores a Python `float`. It requires `min` and `max` and accepts the same slider parameters (`step`, `label_min`, `label_max`, `breakpoint`, `hide_popover`, `anchoring`, and the rest).
 
 ## `EmailField`
 

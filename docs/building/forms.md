@@ -59,7 +59,7 @@ amount=DecimalField(label="Amount to contribute", min=0.0, max=100.0)
 **`FloatField`:** Floating-point numbers (same options as `DecimalField`, stored as `float`)
 
 ```python
-reaction_time=FloatField(label="Reaction time (seconds)", min=0.0)
+reaction_time=FloatField(label="Reaction time (seconds)", min=0.0, max=60.0)
 ```
 
 ### Selection fields
@@ -172,7 +172,7 @@ Most fields support these common options:
 
 ### Numeric constraints
 
-`IntegerField` and `DecimalField` support `min` and `max`:
+`IntegerField` supports `min` and `max`. `DecimalField`, `FloatField`, `DecimalRangeField` and `FloatRangeField` require both, because a number field without bounds accepts infinity:
 
 ```python
 donation=IntegerField(
